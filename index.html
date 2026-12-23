@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Study — Sousuqué</title>
+<meta name="description" content="Sousuqué が作った学習教材の一覧。">
+<meta name="robots" content="noindex, nofollow">
+<link rel="canonical" href="https://study.sousuque.com/">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta name="theme-color" content="#ecedef" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#141619" media="(prefers-color-scheme: dark)">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Sousuqué">
+<meta property="og:title" content="Study — Sousuqué">
+<meta property="og:description" content="Sousuqué が作った学習教材の一覧。">
+<meta property="og:url" content="https://study.sousuque.com/">
+<meta property="og:image" content="https://sousuque.com/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="ja_JP">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Zen+Kaku+Gothic+New:wght@300;500&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--bg:#ecedef;--ink:#16181d;--mute:#666c75;--line:#c5c9cf;--acc:#1f4d5c;--ph:#d8dbe0}
+@media(prefers-color-scheme:dark){:root{color-scheme:dark;--bg:#141619;--ink:#e4e6e9;--mute:#979da6;--line:#363a41;--acc:#8ec5d3;--ph:#23262b}}
+*{box-sizing:border-box;margin:0}
+body{font:300 16px/1.9 "Zen Kaku Gothic New","Hiragino Kaku Gothic ProN","Yu Gothic",sans-serif;letter-spacing:.04em;background:var(--bg);color:var(--ink)}
+::selection{background:var(--acc);color:var(--bg)}
+a{color:inherit}
+a:focus-visible{outline:2px solid var(--acc);outline-offset:4px}
+small{font-size:13px;color:var(--mute);letter-spacing:.1em}
+.w{max-width:1100px;margin:auto;padding-inline:24px}
+.top{display:flex;justify-content:space-between;gap:16px;padding-block:24px;font-size:14px}
+.top b a{text-decoration:none}
+.top div a{margin-left:24px;text-decoration:none;color:var(--mute)}
+.top div a:hover,.top div a[aria-current]{color:var(--acc)}
+.top div a{background:linear-gradient(currentColor,currentColor) 100% 100%/0 1px no-repeat;background-origin:content-box;transition:background-size .55s cubic-bezier(.2,.7,.1,1),color .3s}
+.top div a:hover,.top div a:focus-visible,.top div a[aria-current]{background-position:0 100%;background-size:100% 1px}
+@media(prefers-reduced-motion:reduce){.top div a{transition:none}}
+.hero{display:flex;justify-content:space-between;align-items:flex-end;gap:32px;min-height:44vh;padding-bottom:56px}
+h1{font-weight:300;font-size:clamp(44px,10vw,132px);line-height:.95;letter-spacing:-.04em;padding-bottom:.14em;animation:rv 1.4s cubic-bezier(.2,.7,.1,1) both}
+@keyframes rv{from{clip-path:inset(0 100% 0 0)}to{clip-path:inset(0)}}
+@media(prefers-reduced-motion:reduce){h1{animation:none}}
+.bar{align-self:stretch;border-left:1px solid var(--ink);margin:32px 64px 0 0}
+section{display:grid;grid-template-columns:180px 1fr;gap:32px;padding-block:80px;border-top:1px solid var(--line)}
+h2{font-size:15px;font-weight:500;letter-spacing:.12em}
+.intro{max-width:32em;margin-bottom:32px}
+.ls{border-top:1px solid var(--line)}
+.lk{display:flex;justify-content:space-between;align-items:baseline;padding-block:18px;border-bottom:1px solid var(--line);font-size:clamp(20px,3vw,28px)}
+.lk{text-decoration:none;gap:16px}
+.lk small{text-align:right;overflow-wrap:anywhere}
+.lk{transition:color .3s}
+.lk:hover{color:var(--acc)}
+.lk span{padding-bottom:.12em;background:linear-gradient(currentColor,currentColor) 100% 100%/0 1px no-repeat;-webkit-box-decoration-break:clone;box-decoration-break:clone;transition:background-size .55s cubic-bezier(.2,.7,.1,1)}
+.lk:hover span,.lk:focus-visible span{background-position:0 100%;background-size:100% 1px}
+@media(prefers-reduced-motion:reduce){.lk span{transition:none}}
+footer{padding-block:40px;font-size:13px;color:var(--mute);border-top:1px solid var(--line)}
+@media(max-width:720px){
+.w{padding-inline:20px}
+.top{flex-wrap:wrap;padding-block:8px;align-items:center;row-gap:0}
+.top b{padding-block:12px}
+.top div{display:flex;width:100%;justify-content:space-between;column-gap:8px}
+.top div a{display:inline-block;margin-left:0;padding-block:12px}
+.hero{gap:16px;min-height:34vh;min-height:34svh;padding-bottom:36px}
+.bar{margin:24px 0 0}
+section{grid-template-columns:1fr;gap:20px;padding-block:48px}
+.lk{font-size:19px;padding-block:16px;flex-direction:column;align-items:flex-start;gap:2px}
+.lk small{text-align:left}
+}
+/* メニューを画面の上に固定 */
+:root{--navh:84px}
+.top{position:sticky;top:0;z-index:20;background:var(--bg);box-shadow:0 -100vmax 0 100vmax var(--bg),0 calc(1px - 100vmax) 0 100vmax transparent;clip-path:inset(0 -100vmax -1px);transition:transform .35s cubic-bezier(.2,.7,.1,1),box-shadow .3s}
+.top.stuck{box-shadow:0 -100vmax 0 100vmax var(--bg),0 calc(1px - 100vmax) 0 100vmax var(--line)}
+[id]{scroll-margin-top:var(--navh)}
+@media(max-width:720px){:root{--navh:68px}.top.stuck{transform:translateY(calc(-1 * var(--tuck,0px)))}}
+@media(prefers-reduced-motion:reduce){.top{transition:none}}
+/* ページ移動を滑らかにつなぐ */
+@view-transition{navigation:auto}
+.top{view-transition-name:site-nav}
+::view-transition-old(root){animation:vt-out .25s cubic-bezier(.4,0,1,1) both}
+::view-transition-new(root){animation:vt-in .55s cubic-bezier(.2,.7,.1,1) .05s both}
+::view-transition-group(site-nav){animation-duration:.4s}
+@keyframes vt-out{to{opacity:0;transform:translateY(-10px)}}
+@keyframes vt-in{from{opacity:0;transform:translateY(18px)}}
+@media(max-width:360px){.top div{font-size:13px;letter-spacing:.02em}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}::view-transition-group(*),::view-transition-old(*),::view-transition-new(*){animation:none!important}}
+</style>
+</head>
+<body>
+<nav class="w top"><b><a href="https://sousuque.com/">Sousuqué</a></b><div><a href="https://sousuque.com/">Home</a><a href="https://sousuque.com/#about">About</a><a href="https://sousuque.com/#works">Works</a><a href="https://sousuque.com/#photos">Photos</a><a href="https://sousuque.com/journal">Journal</a><a href="https://sousuque.com/gallery">Gallery</a></div></nav>
+
+<header class="w hero">
+<h1>Study</h1>
+<span class="bar" aria-hidden="true"></span>
+</header>
+
+<main class="w">
+<section>
+<h2>学習教材</h2>
+<div class="ls">
+<a class="lk" href="https://english-communication.sousuque.com/" target="_blank" rel="noopener"><span>英語重要事項データベース</span><small>english-communication</small></a>
+<a class="lk" href="https://worldhistory.sousuque.com/" target="_blank" rel="noopener"><span>世界史探究 用語ドリル</span><small>worldhistory</small></a>
+<a class="lk" href="https://kanbun.sousuque.com/" target="_blank" rel="noopener"><span>入試漢文ドリル</span><small>kanbun</small></a>
+<a class="lk" href="https://pacereader.sousuque.com/" target="_blank" rel="noopener"><span>Pace Reader</span><small>pacereader</small></a>
+<a class="lk" href="https://rikakiso.sousuque.com/" target="_blank" rel="noopener"><span>共通テスト 化学基礎・生物基礎</span><small>rikakiso</small></a>
+<a class="lk" href="https://kiso-mon.sousuque.com/" target="_blank" rel="noopener"><span>基礎問 図入りテキスト</span><small>kiso-mon</small></a>
+<a class="lk" href="https://lettrelearner.sousuque.com/" target="_blank" rel="noopener"><span>Lettre Learner</span><small>lettrelearner</small></a>
+</div>
+</section>
+</main>
+
+<footer class="w">© 2026 Sousuqué</footer>
+<script>
+(function(){
+  var nav = document.querySelector(".top");
+  if (!nav) return;
+  var mq = matchMedia("(max-width: 720px)");
+  function tuck(){ nav.style.setProperty("--tuck", mq.matches ? nav.querySelector("div").offsetTop + "px" : "0px"); }
+  function onScroll(){ nav.classList.toggle("stuck", scrollY > 4); }
+  tuck(); onScroll();
+  addEventListener("scroll", onScroll, { passive: true });
+  addEventListener("resize", tuck);
+})();
+</script>
+</body>
+</html>
