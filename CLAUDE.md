@@ -15,7 +15,7 @@
 - フォルダ名は小文字にする。教材の中のリンクや読み込みは相対パスで書く。
 - 全教材が同じドメインなので、ブラウザの保存領域を共有する。保存名には教材名を付け、`localStorage.clear()` は使わない。
 - 教材を足したら、`index.html` の一覧にも足す。
-- 一覧の english-communication と worldhistory は、元のURL（https://(教材名).sousuque.com/）へリンクする。中身は元のリポジトリの方を直す。
+- english-communication と worldhistory はこのリポジトリに入れない。一覧からは元のURL（https://(教材名).sousuque.com/）へリンクし、中身は元のリポジトリで直す。
 - 検索結果に出さないページなので、`<meta name="robots" content="noindex, nofollow">` を消さない。
 - 作業を始める前に `git pull` で最新を取り込む。force push で上書きはしない。
 
