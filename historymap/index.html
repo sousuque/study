@@ -1,0 +1,323 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>地図でたどる世界史</title>
+<meta name="description" content="七つの地域から選んで、地図の上で世界史をたどる学習アプリ" />
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%F0%9F%97%BA%EF%B8%8F%3C/text%3E%3C/svg%3E" />
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600;9..144,700&family=Work+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg: #0e1626;
+    --bg-deep: #090e18;
+    --surface: #172239;
+    --surface-border: rgba(244,239,225,0.09);
+    --ink-hi: #f4efe1;
+    --ink-lo: #c3bda9;
+    --line: rgba(198,155,60,0.22);
+  }
+
+  *{ box-sizing: border-box; }
+
+  html, body{
+    margin:0;
+    padding:0;
+  }
+
+  body{
+    background: radial-gradient(120% 140% at 50% -10%, var(--surface) 0%, var(--bg) 45%, var(--bg-deep) 100%);
+    color: var(--ink-hi);
+    font-family: "Work Sans", -apple-system, "Hiragino Kaku Gothic ProN", "Yu Gothic", sans-serif;
+    min-height: 100vh;
+    overflow-x: hidden;
+  }
+
+  h1, h2{
+    font-family: "Fraunces", "Shippori Mincho", serif;
+    margin: 0;
+  }
+
+  /* ---------- Latitude / longitude backdrop ---------- */
+  .graticule{
+    position: fixed;
+    inset: 0;
+    z-index: 0;
+    pointer-events: none;
+    opacity: 0.55;
+  }
+
+  /* ---------- Hero ---------- */
+  .hero{
+    position: relative;
+    z-index: 1;
+    max-width: 920px;
+    margin: 0 auto;
+    padding: clamp(3.5rem, 8vw, 6rem) 1.5rem 2.5rem;
+    text-align: center;
+  }
+
+  .hero h1{
+    font-size: clamp(2.3rem, 4.4vw + 1rem, 3.8rem);
+    font-weight: 600;
+    line-height: 1.15;
+    letter-spacing: -0.01em;
+    color: var(--ink-hi);
+    animation: rise 0.9s ease-out both;
+  }
+
+  .hero p{
+    margin: 1.1rem auto 0;
+    max-width: 34em;
+    font-size: 1.08rem;
+    line-height: 1.75;
+    color: var(--ink-lo);
+    animation: rise 0.9s ease-out 0.12s both;
+  }
+
+  @keyframes rise{
+    from{ opacity: 0; transform: translateY(10px); }
+    to{ opacity: 1; transform: translateY(0); }
+  }
+
+  @media (prefers-reduced-motion: reduce){
+    .hero h1, .hero p{ animation: none; }
+  }
+
+  /* ---------- Region grid ---------- */
+  .region-grid{
+    position: relative;
+    z-index: 1;
+    max-width: 1080px;
+    margin: 0 auto;
+    padding: 0 1.5rem clamp(3rem, 6vw, 5rem);
+    display: grid;
+    gap: 1rem;
+    grid-template-columns: repeat(4, 1fr);
+    grid-template-rows: repeat(3, minmax(180px, auto));
+    grid-template-areas:
+      "na   eu   eu   ea"
+      "na   mesa mesa ea"
+      "csa  af   af   sea";
+  }
+
+  .card-eu   { grid-area: eu;   }
+  .card-ea   { grid-area: ea;   }
+  .card-sea  { grid-area: sea;  }
+  .card-mesa { grid-area: mesa; }
+  .card-af   { grid-area: af;   }
+  .card-na   { grid-area: na;   }
+  .card-csa  { grid-area: csa;  }
+
+  .region-card{
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    padding: 1.6rem 1.5rem 1.4rem;
+    background: var(--surface);
+    border: 1px solid var(--surface-border);
+    border-radius: 10px;
+    text-decoration: none;
+    color: inherit;
+    transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
+  }
+
+  .region-card::before{
+    content: "";
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 4px;
+    background: var(--accent);
+  }
+
+  .region-card:hover,
+  .region-card:focus-visible{
+    transform: translateY(-3px);
+    border-color: rgba(var(--accent-rgb), 0.5);
+    box-shadow: 0 14px 28px -18px rgba(var(--accent-rgb), 0.55);
+  }
+
+  .region-card:focus-visible{
+    outline: 2px solid var(--accent);
+    outline-offset: 3px;
+  }
+
+  @media (prefers-reduced-motion: reduce){
+    .region-card{ transition: none; }
+  }
+
+  .card-flourish{
+    position: absolute;
+    right: -18px;
+    bottom: -18px;
+    width: 62%;
+    height: auto;
+    max-width: 180px;
+    stroke: var(--accent);
+    opacity: 0.28;
+    pointer-events: none;
+  }
+
+  .region-card h2{
+    font-size: 1.4rem;
+    font-weight: 600;
+    color: var(--ink-hi);
+    position: relative;
+  }
+
+  .region-card p{
+    margin: 0.55rem 0 1.1rem;
+    max-width: 30em;
+    font-size: 0.92rem;
+    line-height: 1.6;
+    color: var(--ink-lo);
+    position: relative;
+  }
+
+  .card-cta{
+    margin-top: auto;
+    font-size: 0.88rem;
+    font-weight: 500;
+    color: var(--accent);
+    position: relative;
+    width: fit-content;
+    border-bottom: 1px solid rgba(var(--accent-rgb), 0.4);
+    padding-bottom: 1px;
+    transition: border-color 0.2s ease;
+  }
+
+  .region-card:hover .card-cta{
+    border-color: var(--accent);
+  }
+
+  /* Larger cards (North America / East Asia) get a touch more room */
+  .card-na .card-flourish,
+  .card-ea .card-flourish{
+    width: 46%;
+  }
+
+  /* ---------- Footer ---------- */
+  footer{
+    position: relative;
+    z-index: 1;
+    text-align: center;
+    padding: 0 1.5rem 3rem;
+    color: var(--ink-lo);
+    font-size: 0.85rem;
+  }
+
+  /* ---------- Responsive ---------- */
+  @media (max-width: 1024px) and (min-width: 641px){
+    .region-grid{
+      grid-template-columns: 1fr 1fr;
+      grid-template-rows: none;
+      grid-template-areas: none;
+    }
+  }
+
+  @media (max-width: 640px){
+    .region-grid{
+      grid-template-columns: 1fr;
+      grid-template-rows: none;
+      grid-template-areas: none;
+    }
+    .region-card{ min-height: 0; }
+  }
+</style>
+</head>
+<body>
+
+<svg class="graticule" viewBox="0 0 1200 800" preserveAspectRatio="xMidYMin slice" aria-hidden="true">
+  <g stroke="#c69b3c" stroke-width="1">
+    <line x1="0" y1="80"  x2="1200" y2="80"  opacity="0.10"/>
+    <line x1="0" y1="220" x2="1200" y2="220" opacity="0.08"/>
+    <line x1="0" y1="360" x2="1200" y2="360" opacity="0.06"/>
+    <line x1="120" y1="0" x2="120" y2="800" opacity="0.08"/>
+    <line x1="360" y1="0" x2="360" y2="800" opacity="0.10"/>
+    <line x1="600" y1="0" x2="600" y2="800" opacity="0.08"/>
+    <line x1="840" y1="0" x2="840" y2="800" opacity="0.10"/>
+    <line x1="1080" y1="0" x2="1080" y2="800" opacity="0.08"/>
+  </g>
+</svg>
+
+<header class="hero">
+  <h1>地図でたどる世界史</h1>
+  <p>気になる地域を選ぶと、その土地の成り立ちから現在までの歩みを、地図の上で追いかけられます。</p>
+</header>
+
+<nav class="region-grid" aria-label="地域を選ぶ">
+
+  <a class="region-card card-eu" href="europe.html" style="--accent:#c69b3c; --accent-rgb:198,155,60;">
+    <svg class="card-flourish" viewBox="0 0 200 200" fill="none" aria-hidden="true">
+      <path d="M10,150 C40,120 30,80 60,72 C90,64 96,30 140,34 C168,36 178,66 192,58" stroke-width="3"/>
+    </svg>
+    <h2>ヨーロッパ</h2>
+    <p>古代ギリシャ・ローマから大航海時代、そして現代の統合へ。</p>
+    <span class="card-cta">地図を見る</span>
+  </a>
+
+  <a class="region-card card-ea" href="eastasia.html" style="--accent:#a63a2e; --accent-rgb:166,58,46;">
+    <svg class="card-flourish" viewBox="0 0 200 200" fill="none" aria-hidden="true">
+      <path d="M14,40 C50,60 40,100 74,112 C108,124 110,160 150,166 C170,169 182,150 190,140" stroke-width="3"/>
+    </svg>
+    <h2>東アジア</h2>
+    <p>黄河文明から歴代王朝の興亡、近代化への道のりへ。</p>
+    <span class="card-cta">地図を見る</span>
+  </a>
+
+  <a class="region-card card-sea" href="southeastasia.html" style="--accent:#2e8b79; --accent-rgb:46,139,121;">
+    <svg class="card-flourish" viewBox="0 0 200 200" fill="none" aria-hidden="true">
+      <path d="M8,60 C40,50 46,86 78,84 C110,82 112,116 146,120 C166,122 176,104 192,110" stroke-width="3"/>
+    </svg>
+    <h2>東南アジア</h2>
+    <p>海のシルクロードが結んだ、王国と交易の物語。</p>
+    <span class="card-cta">地図を見る</span>
+  </a>
+
+  <a class="region-card card-mesa" href="middleeastsouthasia.html" style="--accent:#c97d2e; --accent-rgb:201,125,46;">
+    <svg class="card-flourish" viewBox="0 0 200 200" fill="none" aria-hidden="true">
+      <path d="M6,120 C36,100 44,60 80,58 C116,56 126,90 158,80 C174,75 182,54 194,48" stroke-width="3"/>
+    </svg>
+    <h2>中東・南アジア</h2>
+    <p>文明のゆりかごから広がった、宗教と交易のネットワーク。</p>
+    <span class="card-cta">地図を見る</span>
+  </a>
+
+  <a class="region-card card-af" href="africa.html" style="--accent:#b5562b; --accent-rgb:181,86,43;">
+    <svg class="card-flourish" viewBox="0 0 200 200" fill="none" aria-hidden="true">
+      <path d="M20,30 C36,70 20,100 44,130 C68,160 60,180 90,190 C112,196 120,176 142,178" stroke-width="3"/>
+    </svg>
+    <h2>アフリカ</h2>
+    <p>人類発祥の大地に築かれた、王国と交易路の歴史。</p>
+    <span class="card-cta">地図を見る</span>
+  </a>
+
+  <a class="region-card card-na" href="northamerica.html" style="--accent:#35607a; --accent-rgb:53,96,122;">
+    <svg class="card-flourish" viewBox="0 0 200 200" fill="none" aria-hidden="true">
+      <path d="M100,6 C86,40 110,64 96,100 C82,136 104,154 92,192" stroke-width="3"/>
+    </svg>
+    <h2>北アメリカ</h2>
+    <p>先住民の社会から、開拓と国家形成の歴史へ。</p>
+    <span class="card-cta">地図を見る</span>
+  </a>
+
+  <a class="region-card card-csa" href="centralsouthamerica.html" style="--accent:#3b6b4a; --accent-rgb:59,107,74;">
+    <svg class="card-flourish" viewBox="0 0 200 200" fill="none" aria-hidden="true">
+      <path d="M110,4 C96,36 116,58 100,92 C84,126 106,150 90,188" stroke-width="3"/>
+    </svg>
+    <h2>中央・南アメリカ</h2>
+    <p>古代文明の遺産と、征服後に生まれた新たな社会。</p>
+    <span class="card-cta">地図を見る</span>
+  </a>
+
+</nav>
+
+<footer>
+  地図で学ぶ、世界史。
+</footer>
+
+</body>
+</html>
