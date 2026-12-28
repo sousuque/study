@@ -7,7 +7,7 @@
 - https://study.sousuque.com （GitHub Pages、`main` ブランチの直下を公開。リポジトリは `sousuque/study`）
 - 各教材は https://study.sousuque.com/(フォルダ名)/ で開く。
 - DNS は Cloudflare の CNAME `study` → `sousuque.github.io`（プロキシはオフ）
-- トップページからは eメニュー（é を続けて6回押すと出る）の「Study」で入る
+- トップページからは eメニュー（左上の Sousuqué を選択したまま、大きな é をダブルクリックすると出る）の「Study」で入る
 
 ## 守ること
 
